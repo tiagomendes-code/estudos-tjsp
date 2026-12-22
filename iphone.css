@@ -1,0 +1,24 @@
+/* Só na versão de iPhone: respeita a faixa de gestos embaixo da tela e convida a instalar. */
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+.cel-topo, .main { padding-left: max(16px, env(safe-area-inset-left)) !important; padding-right: max(16px, env(safe-area-inset-right)) !important; }
+@media (max-width: 900px) {
+  .abas { height: calc(72px + env(safe-area-inset-bottom)); padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .main { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .u-nav, .prova-nav { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  #prova.mapa-aberto .mapa { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+}
+/* Letra menor que 16px num campo faz o iPhone dar zoom sozinho ao tocar nele. */
+input:not([type=range]):not([type=checkbox]), textarea, select { font-size: 16px !important; }
+
+.instalar { position: fixed; inset: 0; z-index: 100; overflow-y: auto; background: var(--page); color: var(--ink);
+  padding: calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom)); }
+.instalar-in { max-width: 440px; margin: 0 auto; display: grid; gap: 16px; }
+.instalar img { width: 76px; height: 76px; border-radius: 17px; }
+.instalar h1 { font-size: 26px; margin: 0; }
+.instalar p { margin: 0; line-height: 1.5; }
+.instalar ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: passo; }
+.instalar li { counter-increment: passo; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; padding: 14px; line-height: 1.4; }
+.instalar li::before { content: counter(passo); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--accent-wash); color: var(--accent-strong); }
+.instalar svg { width: 20px; height: 20px; vertical-align: -4px; }
+.instalar button { font: inherit; font-size: 16px; padding: 12px; border: 0; background: none; color: var(--muted); text-decoration: underline; }
