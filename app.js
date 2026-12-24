@@ -1997,6 +1997,24 @@
     return { txt: `Rascunho · ~${m.linhas} linhas, sem autoavaliação`, cls: " andamento" };
   }
 
+  // Aulas de redação na ordem de estudo. A marca de assistida é a mesma das matérias.
+  function redVideosHtml() {
+    const vs = REDACAO.videos || [];
+    if (!vs.length) return "";
+    const vistas = vs.filter(v => E.videos[v.id]).length, prox = vs.find(v => !E.videos[v.id]);
+    return `<section class="bloco videos"><h2>Videoaulas: como escrever</h2>
+      <p class="mini">Veja uma aula, na ordem, e escreva um tema logo depois. ${vistas} de ${vs.length} assistidas.</p>
+      <div class="v-grade">${vs.map((v, i) => {
+        const vista = !!E.videos[v.id], url = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id);
+        return `<div class="v-card${vista ? " vista" : ""}">
+        <a class="v-thumb" href="${url}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="" loading="lazy"><span class="v-dur">${esc(v.duracao)}</span></a>
+        <div class="v-info"><span class="v-tipo">Aula ${i + 1}${prox === v ? " · a próxima" : ""}</span>
+          <a class="v-tit" href="${url}" target="_blank" rel="noopener">${esc(v.passo)}</a>
+          <span class="mini">${esc(v.titulo)} · ${esc(v.canal)}</span>
+          <button class="btn ghost small" data-assistir="${esc(v.id)}" aria-pressed="${vista}">${vista ? "Assistida" : "Marcar como assistida"}</button></div></div>`;
+      }).join("")}</div><p class="mini">Os vídeos abrem no YouTube, em outra aba.</p></section>`;
+  }
+
   function telaRedacao() {
     const escritas = REDACAO.temas.filter(t => redEscrita(t.id)).length;
     return `<nav class="trilha"><a href="#/">Início</a><span>›</span><span>Redação</span></nav>
@@ -2005,6 +2023,7 @@
       <section class="bloco red-guia"><h2>Guia da redação VUNESP</h2>
         ${REDACAO.guia.map(g => `<details class="red-sec"><summary>${esc(g.titulo)}</summary><div class="expl">${g.html}</div></details>`).join("")}
       </section>
+      ${redVideosHtml()}
       <h2 class="red-h2">Temas para treinar</h2>
       <ol class="sims">${REDACAO.temas.map(t => {
         const e = estadoTema(t.id);

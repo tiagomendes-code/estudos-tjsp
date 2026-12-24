@@ -1,5 +1,5 @@
 // Gerado pelo iphone/montar.py. A versão muda quando qualquer arquivo muda.
-const VERSAO = "estudos-tjsp-94a0bafe4033";
+const VERSAO = "estudos-tjsp-c16a40708b3e";
 const ARQUIVOS = ["app.css", "app.js", "app.webmanifest", "audios.js", "blocos.js", "catalogo.js", "conteudo.js", "historico.js", "icone-180.png", "icone-192.png", "icone-512.png", "index.html", "iphone.css", "iphone.js", "simulados.js", "treino.js", "trilha.js"];
 self.addEventListener("install", e => {
   // cache: "reload" evita guardar uma cópia velha que o Safari tenha em cache.
